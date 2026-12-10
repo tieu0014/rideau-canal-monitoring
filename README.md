@@ -1,14 +1,27 @@
 # Real-time Monitoring System for Rideau Canal Skateway
 ## Student Information
+- **Name:** Eric Tieu
+- **Student ID:** 041273376
+- **Course:** CST8916 - Fall 2026
 
-## Scenario
-
+## Scenario (from project repo)
+The Rideau Canal Skateway, a historic and world-renowned attraction in Ottawa, needs constant monitoring to ensure skater safety. You have been hired by the National Capital Commission (NCC) to build a real-time data streaming and visualization system.
 ## Architecture
 ![architecture](architecture/architecture-diagram.png)
 ## Implementation Overview
+To simulate the data three python files from [rideau-canal-sensor-simulation](https://github.com/tieu0014/rideau-canal-sensor-simulation) are run each with their own connection string to output to an IoT Hub device on Azure. Each file favors safe, caution, or unsafe conditions according to the following data.
+- **Safety Status Logic:**
+  - **Safe:** Ice ≥ 30cm AND Surface Temp ≤ -2°C
+  - **Caution:** Ice ≥ 25cm AND Surface Temp ≤ 0°C
+  - **Unsafe:** All other conditions
+The IoT Hub is used as an input for an Azure Stream Analytics job which queries and aggregates the data off all three devices. The stream analytics job outputs to a blob storage for archival data and to a Cosmos DB instance to connect with a dashboard.<br>
+
+Once the data has been queried and aggregated to the Cosmos DB instance it connects to the dashboard's backend `app.py` with the Cosmos DB's URL and KEY. The front end `dashboard.js` will then request data with API requests to the backend which queries the Cosmos DB instance and serves it to the front end.
 
 ## Repository Links
-
+- [rideau-canal-monitoring](https://github.com/tieu0014/rideau-canal-monitoring)
+- [rideau-canal-sensor-simulation](https://github.com/tieu0014/rideau-canal-sensor-simulation)
+- [rideau-canal-dashboard](https://github.com/tieu0014/rideau-canal-dashboard)
 ## Video Demonstration
 
 - **Video Demo:** [YouTube]
