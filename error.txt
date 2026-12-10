@@ -1,0 +1,6 @@
+{"Source":"SensorAggregations","Type":"DataError","DataErrorType":"OutputDataConversionError.RequiredColumnMissing",
+"BriefMessage":null,"ErrorCode":"CosmosDBOutputMissingIdColumn","ErrorCategory":"DataError",
+"Message":"The output record does not contain the document id property: [{location}-{timestamp}].
+ Ensure the query output contains the column [{location}-{timestamp}] with a unique non-empty string less than '255' characters.",
+ "ExampleEvents":"[\"{\\\"location \\\" : \\\"nac_sensor\\\", \\\"{location}-{timestamp}\\\" : \\\"\\\"}\"]",
+ "FromTimestamp":"2026-12-10T06:09:43.6963547Z","ToTimestamp":"2026-12-10T06:09:43.6963646Z","EventCount":1}
