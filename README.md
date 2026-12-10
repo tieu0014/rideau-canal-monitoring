@@ -4,7 +4,7 @@
 ## Scenario
 
 ## Architecture
-
+![architecture](architecture/architecture-diagram.png)
 ## Implementation Overview
 
 ## Repository Links
@@ -104,5 +104,9 @@ $env:COSMOSDB_KEY = 'PASTE-YOUR-KEY-HERE'
 ## Results and Analysis
 
 ## Challenges and Solutions
-
+Created a log analytics workspace to retrieve the error message below which was only presented as `OutputDataConversionError.RequiredColumnMissing` in the stream analytics overview. Allowed me to change the stream analytics query to write to Cosmos DB.
+```
+{"Source":"SensorAggregations","Type":"DataError","DataErrorType":"OutputDataConversionError.RequiredColumnMissing","BriefMessage":null,"ErrorCode":"CosmosDBOutputMissingIdColumn","ErrorCategory":"DataError","Message":"The output record does not contain the document id property: [{location}-{timestamp}]. Ensure the query output contains the column [{location}-{timestamp}] with a unique non-empty string less than '255' characters.", "ExampleEvents":"[\"{\\\"location \\\" : \\\"nac_sensor\\\", \\\"{location}-{timestamp}\\\" : \\\"\\\"}\"]", "FromTimestamp":"2026-12-10T06:09:43.6963547Z","ToTimestamp":"2026-12-10T06:09:43.6963646Z","EventCount":1}
+```
+Used console outputs and writing to the dashboard.html through javascript to see exact data structure.
 ## References
