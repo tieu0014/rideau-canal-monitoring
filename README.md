@@ -40,11 +40,11 @@ Sensor Names:
 - Database: `RideauCanalDB`
 - Container: `SensorAggregations`
 - Partition Key: `/location`
-- Document ID: `{location}-{timestamp}`
+- Document ID: `{location}-{timestamp}` Set this when adding as output in step 5.
 #### 4. Create Blob Storage
 - Container: `historical-data`
-- Path Pattern: `aggregations/{date}/{time}`
-- Format: JSON (line separated)
+- Path Pattern: `aggregations/{date}/{time}`. Set this when adding as output in step 5.
+- Format: JSON (line separated). Set this when adding as output in step 5.
 #### 5. Create Stream Analytics Job
 inputs = IoTHub<br>
 outputs = cosmos db, blob storage<br>
@@ -92,8 +92,8 @@ GROUP BY
 ### Simulators (Local)
 For each .py file
 - Download
-- Update `CONNECTION_STRING = "Your IoT Hub device connection string here"` with each sensor connection string from Iot Hub.
-- Run each with `python dl_sensor.py`, `python fa_sensor.py`, `python nac_sensor.py`
+- Update `CONNECTION_STRING = "Your IoT Hub device connection string here"` with respective sensor connection string from Iot Hub.
+- Run each with `python dl_sensor.py`, `python fa_sensor.py`, `python nac_sensor.py` in separate terminals.
 
 ### Dashboard
 #### (Option 1/2)  Local
@@ -115,6 +115,7 @@ $env:COSMOSDB_KEY = 'PASTE-YOUR-KEY-HERE'
 - Deploy App from GitHub
 
 ## Results and Analysis
+
 
 ## Challenges and Solutions
 Created a log analytics workspace to retrieve the error message below which was only presented as `OutputDataConversionError.RequiredColumnMissing` in the stream analytics overview. Allowed me to change the stream analytics query to write to Cosmos DB.
