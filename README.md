@@ -17,7 +17,7 @@
 ### Azure
 #### 1. Create resource group
 #### 2. Create IoTHub
-**(queries reference these)**
+**(queries reference these)** <br>
 Sensor Names:
 - `fa_sensor`
 - `dl_sensor`
@@ -33,8 +33,8 @@ Sensor Names:
 - Path Pattern: `aggregations/{date}/{time}`
 - Format: JSON (line separated)
 #### 5. Create Stream Analytics Job
-inputs = IoTHub
-outputs = cosmos db, blob storage
+inputs = IoTHub<br>
+outputs = cosmos db, blob storage<br>
 query = 
 ```
 SELECT
