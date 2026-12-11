@@ -24,7 +24,7 @@ Once the data has been queried and aggregated to the Cosmos DB instance it conne
 - [rideau-canal-dashboard](https://github.com/tieu0014/rideau-canal-dashboard)
 ## Video Demonstration
 
-- **Video Demo:** [YouTube]
+- **Video Demo:** [https://youtu.be/vFYHlaLa8MA]
 
 ## Setup Instructions
 ### Azure
