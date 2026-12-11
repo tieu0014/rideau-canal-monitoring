@@ -115,12 +115,29 @@ $env:COSMOSDB_KEY = 'PASTE-YOUR-KEY-HERE'
 - Deploy App from GitHub
 
 ## Results and Analysis
-
+#### IoT Hub
+Using IoT Hub allows a stream of data from multiple sources to be processed asynchronously.
+![iot hub device](screenshots/01-iot-hub-devices.png)
+![iot hub metrics](screenshots/02-iot-hub-metrics.png)
+#### Stream Analytics
+Stream Analytics processes and aggregates data into a smaller package for storage or to be served.
+![stream analytics query](screenshots/03-stream-analytics-query.png)
+![stream analytics running](screenshots/04-stream-analytics-running.png)
+#### Cosmos DB
+Stores processed data that is relevant to the dashboard and can be accessed quickly.
+![cosmos db data](screenshots/05-cosmos-db-data.png)
+#### Blob Storage
+Allows storage of archived data in sorted directories.
+![blob storage files](screenshots/06-blob-storage-files.png)
+#### Dashboard
+Because the dashboard queries data from Cosmos DB which has data processed by Stream Analytics the HTTP requests are relevant and far smaller than if it was retrieving data from the IoT sensors directly.
+![dashboard local](screenshots/07-dashboard-local.png)
+![dashboard azure](screenshots/08-dashboard-azure.png)
 
 ## Challenges and Solutions
-Created a log analytics workspace to retrieve the error message below which was only presented as `OutputDataConversionError.RequiredColumnMissing` in the stream analytics overview. Allowed me to change the stream analytics query to write to Cosmos DB.
+Encountered an error message which prevented writing to Cosmos DB. Created a log analytics workspace to retrieve the error message below which was only presented as `OutputDataConversionError.RequiredColumnMissing` in the stream analytics overview. Allowed me to change the stream analytics query to write to Cosmos DB.
 ```
 {"Source":"SensorAggregations","Type":"DataError","DataErrorType":"OutputDataConversionError.RequiredColumnMissing","BriefMessage":null,"ErrorCode":"CosmosDBOutputMissingIdColumn","ErrorCategory":"DataError","Message":"The output record does not contain the document id property: [{location}-{timestamp}]. Ensure the query output contains the column [{location}-{timestamp}] with a unique non-empty string less than '255' characters.", "ExampleEvents":"[\"{\\\"location \\\" : \\\"nac_sensor\\\", \\\"{location}-{timestamp}\\\" : \\\"\\\"}\"]", "FromTimestamp":"2026-12-10T06:09:43.6963547Z","ToTimestamp":"2026-12-10T06:09:43.6963646Z","EventCount":1}
 ```
-Used console outputs and writing to the dashboard.html through javascript to see exact data structure.
+Used console outputs and writing to the dashboard.html through JavaScript to extract and analyze data structure.
 ## References
